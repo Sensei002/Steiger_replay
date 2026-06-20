@@ -10,7 +10,7 @@
 #include <Windows.h>
 #include <string_view>
 
-namespace steiger
+namespace steiger::win
 {
 
 inline void setCurrentThreadName(std::wstring_view name) noexcept
@@ -18,4 +18,4 @@ inline void setCurrentThreadName(std::wstring_view name) noexcept
     ::SetThreadDescription(::GetCurrentThread(), name.data());
 }
 
-} // namespace steiger
+} // namespace steiger::win

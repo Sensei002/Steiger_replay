@@ -321,7 +321,7 @@ Mp4Muxer::Impl::writeOne(Job& job) noexcept
     s.stream->codecpar->height         = static_cast<int>(cfg.height);
     s.stream->codecpar->format         = AV_PIX_FMT_YUV420P;
     s.stream->codecpar->bit_rate       = static_cast<std::int64_t>(cfg.bitrateKbps) * 1000;
-    s.stream->codecpar->profile        = FF_PROFILE_UNKNOWN;
+    s.stream->codecpar->profile        = AV_PROFILE_UNKNOWN;
 
     if (!initBsf(s, codec))
         return R::err(ClipWriterError::MuxerInitFailed);

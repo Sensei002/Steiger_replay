@@ -2,7 +2,25 @@
   "permissions": {
     "allow": [
       "Read(//Users/dev/**)",
-      "Bash(git -C /Users/dev/workspace-5969bcdf status)"
+      "Bash(git -C /Users/dev/workspace-5969bcdf status)",
+      "Bash(cmake --version)",
+      "Bash(where.exe cmake *)",
+      "Bash(where.exe cl *)",
+      "Bash(where.exe msbuild *)",
+      "Read(//c/Program Files/**)",
+      "Read(//c/Program Files \\(x86\\)/Microsoft Visual Studio//**)",
+      "Read(//c/Program Files/CMake/**)",
+      "Bash(where.exe git *)",
+      "Bash(git clone *)",
+      "Bash(cmd.exe //c \"C:\\\\vcpkg\\\\bootstrap-vcpkg.bat -disableMetrics\")",
+      "Bash('/c/Program Files \\(x86\\)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe' --help)",
+      "Bash(VCPKG_ROOT=C:/vcpkg \"/c/Program Files \\(x86\\)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe\" -S . -B build -G \"Visual Studio 18 2026\" -A x64 -DSTEIGER_BUILD_TESTS=ON -DNVENC_SDK_DIR=D:/Claude_Projects/Steiger_replay/third_party/nvenc-sdk)",
+      "Bash(VCPKG_ROOT=C:/vcpkg \"/c/Program Files \\(x86\\)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe\" -S D:/Claude_Projects/Steiger_replay -B D:/Claude_Projects/Steiger_replay/build -G \"Visual Studio 18 2026\" -A x64 -DSTEIGER_BUILD_TESTS=ON -DNVENC_SDK_DIR=D:/Claude_Projects/Steiger_replay/third_party/nvenc-sdk)",
+      "Bash(VCPKG_ROOT=C:/vcpkg \"/c/Program Files \\(x86\\)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe\" -S D:/Claude_Projects/Steiger_replay -B D:/Claude_Projects/Steiger_replay/build -G \"Visual Studio 18 2026\" -A x64 -DSTEIGER_BUILD_TESTS=ON -DNVENC_SDK_DIR=D:/Claude_Projects/Steiger_replay/third_party/nvenc-sdk -DCMAKE_POLICY_VERSION_MINIMUM=3.5)",
+      "Bash(/c/Program Files \\(x86\\)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe *)",
+      "Bash(VCPKG_ROOT=C:/vcpkg \"/c/Program Files \\(x86\\)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe\" -S D:/Claude_Projects/Steiger_replay -B D:/Claude_Projects/Steiger_replay/build -DCMAKE_POLICY_VERSION_MINIMUM=3.5)",
+      "Bash(\"/c/Program Files \\(x86\\)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe\" --build D:/Claude_Projects/Steiger_replay/build --config Release --parallel)",
+      "Bash(\"/c/Program Files \\(x86\\)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/ctest.exe\" -C Release --output-on-failure)"
     ]
   }
 }

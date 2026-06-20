@@ -124,4 +124,10 @@ set_target_properties(steiger_replay PROPERTIES
     VS_DPI_AWARE             "PerMonitor"
     WIN32_EXECUTABLE          TRUE)
 
+target_link_options(steiger_replay PRIVATE
+    /SUBSYSTEM:WINDOWS
+    # The application manifest is embedded via steiger.rc (1 RT_MANIFEST). Tell
+    # the linker not to also synthesize one — duplicate would fail CVT1100.
+    /MANIFEST:NO)
+
 source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" FILES ${STEIGER_SOURCES})

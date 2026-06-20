@@ -16,7 +16,7 @@
 1 RT_MANIFEST "app.manifest"
 
 // ---------------------------------------------------------------------------
-// Application icon — replace steiger.ico with a real asset before shipping.
+// Application icon
 // ---------------------------------------------------------------------------
 // IDI_APP_ICON = 101
 101 ICON "steiger.ico"

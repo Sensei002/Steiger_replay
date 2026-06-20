@@ -107,7 +107,7 @@ DxgiCaptureSource::start(const CaptureConfig& cfg, FrameSink sink)
 
     running_.store(true, std::memory_order_release);
     worker_ = std::thread([this]() {
-        setCurrentThreadName(L"STEiGER.Capture.DXGI");
+        win::setCurrentThreadName(L"STEiGER.Capture.DXGI");
         workerLoop();
     });
 

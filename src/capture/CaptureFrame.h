@@ -18,9 +18,9 @@
 
 #include <cstdint>
 #include <utility>
-#include <wrl/client.h>
 
-struct ID3D11Texture2D;
+#include <d3d11.h>
+#include <wrl/client.h>
 
 namespace steiger
 {

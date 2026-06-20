@@ -34,6 +34,10 @@ set(STEIGER_TEST_APP_SOURCES
     "${CMAKE_SOURCE_DIR}/src/encode/EncodedPacket.cpp"
     "${CMAKE_SOURCE_DIR}/src/encode/PacketPool.cpp"
 
+    # capture frame + its pool — needed for the integration smoke test
+    "${CMAKE_SOURCE_DIR}/src/capture/CaptureFrame.cpp"
+    "${CMAKE_SOURCE_DIR}/src/capture/TexturePool.cpp"
+
     # clip retention — fs only
     "${CMAKE_SOURCE_DIR}/src/clip/RetentionPruner.cpp"
 )
@@ -59,7 +63,12 @@ target_include_directories(steiger_tests PRIVATE
 
 target_link_libraries(steiger_tests PRIVATE
     steiger::compiler_options
-    doctest::doctest)
+    doctest::doctest
+    # TexturePool.cpp pulls in D3D11/DXGI symbols even though the stub
+    # capture source supplies pool=nullptr frames at runtime.
+    d3d11
+    dxgi
+    dxguid)
 
 # CTest discovery — each TEST_CASE becomes its own CTest entry.
 include(${doctest_SOURCE_DIR}/scripts/cmake/doctest.cmake)

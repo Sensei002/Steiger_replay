@@ -15,10 +15,13 @@
 
 #include "D3D11Context.h"
 
-#include <d3d10.h>           // ID3D10Multithread
 #include <d3d11.h>
+#include <d3d10_1.h>         // ID3D10Multithread (must precede d3d10.h)
+#include <d3d10.h>
 #include <dxgi1_3.h>
 #include <wrl/client.h>
+
+#include <iterator>
 
 namespace steiger
 {

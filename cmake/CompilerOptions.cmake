@@ -23,8 +23,9 @@ if(MSVC)
         $<$<CONFIG:Release>:/O2 /Oi /Ot /GL /Gy>
         $<$<CONFIG:RelWithDebInfo>:/O2 /Oi /Zi>)
 
+    # NOTE: /SUBSYSTEM:WINDOWS belongs on the app target only — the test
+    # executable is a console program (doctest's main() expects argc/argv).
     target_link_options(steiger_compiler_options INTERFACE
-        /SUBSYSTEM:WINDOWS
         $<$<CONFIG:Release>:/LTCG /OPT:REF /OPT:ICF>
         $<$<CONFIG:RelWithDebInfo>:/DEBUG /OPT:REF /OPT:ICF>)
 

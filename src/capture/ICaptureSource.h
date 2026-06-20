@@ -29,6 +29,7 @@ enum class CaptureError : std::uint8_t
     TargetUnavailable,        // selected display/window vanished
     DeviceLost,               // GPU device was reset — caller must recreate
     AccessDenied,             // UWP / protected window
+    OutOfResources,           // texture pool / WGC frame pool exhausted
     InternalFailure,
 };
 
