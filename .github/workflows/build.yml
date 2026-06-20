@@ -1,0 +1,107 @@
+name: build
+
+on:
+  push:
+    branches: [ main, develop ]
+    tags:     [ 'v*' ]
+  pull_request:
+    branches: [ main, develop ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build-windows-x64
+    runs-on: windows-2022
+    env:
+      VCPKG_ROOT:           ${{ github.workspace }}/vcpkg
+      VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/vcpkg-cache
+      NVENC_SDK_VERSION:    12.2.72
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      # NVENC SDK is not redistributable through CI cleanly; the workflow
+      # downloads only the public headers via NVIDIA's archive URL. The actual
+      # encoder DLL ships with the user's driver so the runner does not need it.
+      - name: Fetch NVENC SDK headers
+        shell: pwsh
+        run: |
+          $dst = "${{ github.workspace }}/third_party/nvenc-sdk"
+          New-Item -ItemType Directory -Force -Path "$dst/Interface" | Out-Null
+          # Header is fetched from NVIDIA's public Video Codec SDK release page.
+          # Replace URL with a pinned mirror if the public link rotates.
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/FFmpeg/nv-codec-headers/n12.2.72.0/include/ffnvcodec/nvEncodeAPI.h" `
+                            -OutFile "$dst/Interface/nvEncodeAPI.h"
+
+      - name: Cache vcpkg
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key:  vcpkg-${{ runner.os }}-${{ hashFiles('vcpkg.json') }}
+
+      - name: Bootstrap vcpkg
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "$env:VCPKG_DEFAULT_BINARY_CACHE" | Out-Null
+          if (-not (Test-Path "$env:VCPKG_ROOT/.git")) {
+            git clone --depth 1 https://github.com/microsoft/vcpkg.git "$env:VCPKG_ROOT"
+            & "$env:VCPKG_ROOT/bootstrap-vcpkg.bat" -disableMetrics
+          }
+
+      - name: Configure
+        shell: pwsh
+        run: |
+          cmake -S . -B build -G "Visual Studio 17 2022" -A x64 `
+                -DCMAKE_BUILD_TYPE=Release `
+                -DSTEIGER_BUILD_TESTS=ON `
+                -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Package (ZIP)
+        run: cmake --build build --config Release --target package
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: steiger-replay-${{ github.sha }}
+          path: build/steiger-replay-*-win64.zip
+          retention-days: 14
+
+  installer:
+    name: build-installer
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: steiger-replay-*
+          path:    artifacts
+          merge-multiple: true
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          Expand-Archive artifacts/steiger-replay-*-win64.zip -DestinationPath stage
+          & "C:/Program Files (x86)/Inno Setup 6/ISCC.exe" installer/steiger_replay.iss /DSourceDir=stage
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: steiger-replay-installer
+          path: installer/Output/*.exe

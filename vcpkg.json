@@ -1,0 +1,18 @@
+{
+  "name": "steiger-replay",
+  "version-string": "0.1.0",
+  "description": "STEiGER Replay — instant replay recorder for esports",
+  "supports": "windows & x64",
+  "dependencies": [
+    {
+      "name": "ffmpeg",
+      "default-features": false,
+      "features": [
+        "avformat",
+        "avcodec",
+        "nvcodec"
+      ]
+    }
+  ],
+  "builtin-baseline": "2025-01-13"
+}

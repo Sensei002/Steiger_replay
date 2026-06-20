@@ -1,0 +1,54 @@
+// STEiGER Replay — Win32 resource script.
+//
+// Embeds the application manifest, version info, and the application icon.
+
+#include <winres.h>
+
+#define VER_MAJOR 0
+#define VER_MINOR 1
+#define VER_PATCH 0
+#define VER_BUILD 0
+
+// ---------------------------------------------------------------------------
+// Manifest
+// ---------------------------------------------------------------------------
+// CREATEPROCESS_MANIFEST_RESOURCE_ID = 1
+1 RT_MANIFEST "app.manifest"
+
+// ---------------------------------------------------------------------------
+// Application icon — replace steiger.ico with a real asset before shipping.
+// ---------------------------------------------------------------------------
+// IDI_APP_ICON = 101
+101 ICON "steiger.ico"
+
+// ---------------------------------------------------------------------------
+// Version info
+// ---------------------------------------------------------------------------
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION    VER_MAJOR,VER_MINOR,VER_PATCH,VER_BUILD
+ PRODUCTVERSION VER_MAJOR,VER_MINOR,VER_PATCH,VER_BUILD
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS     0x0L
+ FILEOS        VOS_NT_WINDOWS32
+ FILETYPE      VFT_APP
+ FILESUBTYPE   VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName",      "STEiGER"
+            VALUE "FileDescription",  "STEiGER Replay — instant replay recorder"
+            VALUE "FileVersion",      "0.1.0.0"
+            VALUE "InternalName",     "steiger_replay"
+            VALUE "LegalCopyright",   "Copyright (c) 2026 STEiGER"
+            VALUE "OriginalFilename", "STEiGER Replay.exe"
+            VALUE "ProductName",      "STEiGER Replay"
+            VALUE "ProductVersion",   "0.1.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

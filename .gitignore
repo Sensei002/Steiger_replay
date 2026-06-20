@@ -1,0 +1,30 @@
+# Build output
+/build/
+/out/
+/install/
+/cmake-build-*/
+*.user
+
+# IDE
+.vs/
+.vscode/
+.idea/
+CMakeSettings.json
+CMakeUserPresets.json
+
+# vcpkg
+/vcpkg_installed/
+
+# Vendored third-party that contributors must download themselves
+/third_party/nvenc-sdk/
+/third_party/ffmpeg/
+
+# Logs / recordings produced at runtime
+*.log
+*.mp4
+*.h264
+*.hevc
+
+# OS
+Thumbs.db
+desktop.ini

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/dev/**)",
+      "Bash(git -C /Users/dev/workspace-5969bcdf status)"
+    ]
+  }
+}
